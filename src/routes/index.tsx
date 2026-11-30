@@ -26,13 +26,6 @@ const sendContactEmail = createServerFn({ method: "POST" })
 
 export const Route = createFileRoute("/")({ component: Home });
 
-const projects = [
-  { number: "01", name: "EMP HQ", category: "Internal infrastructure", status: "RESTRICTED AREA", description: "EMP's private operations dashboard for managing projects and internal work.", tag: "THE ENGINE", dark: true },
-  { number: "02", name: "EMP ID", category: "Identity infrastructure", status: "IN DEVELOPMENT", description: "One sign-in designed to make access across participating EMP websites and apps simpler.", tag: "ONE IDENTITY", dark: false },
-  { number: "03", name: "HandOn", category: "Service marketplace", status: "IN DEVELOPMENT", collaboration: "In collaboration with Ahmed Ali", description: "Find local services or offer your skills. HandOn is starting in Francistown.", tag: "LOCAL OPPORTUNITY", dark: false },
-  { number: "04", name: "SAYNT AI", category: "Personal technology", status: "IN DEVELOPMENT", description: "A hands-free Android assistant built around voice interaction and everyday commands.", tag: "TECH, REIMAGINED", dark: true },
-] as const;
-
 
 function BrandBranchLogo() {
   return (
@@ -80,7 +73,7 @@ function Home() {
             We help businesses and creators look sharper, work smarter and get their ideas in front of more people. From branding to websites and custom digital tools, we turn good ideas into things people can use.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#projects" className="inline-flex min-h-12 items-center bg-white px-6 text-sm font-bold text-black transition hover:bg-[#e34242] hover:text-white">Explore what we do <span className="ml-4">↗</span></a>
+            <a href="#about" className="inline-flex min-h-12 items-center bg-white px-6 text-sm font-bold text-black transition hover:bg-[#e34242] hover:text-white">Explore our work <span className="ml-4">↗</span></a>
             <a href="#about" className="inline-flex min-h-12 items-center border border-white/35 px-6 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10">Who we are</a>
           </div>
           <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 pt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">
@@ -107,29 +100,6 @@ function Home() {
               <div><p className="text-[10px] font-bold uppercase tracking-[0.24em] text-muted">Our vision</p><p className="mt-3 text-sm leading-7 text-fg">Help more people turn good ideas into useful products, stronger brands and new opportunities.</p></div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="projects" className="scroll-mt-20 bg-[#0b0b0d] py-20 text-white sm:py-28">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div><p className="text-xs font-bold uppercase tracking-[0.28em] text-white/45">02 / What we're building</p><h2 className="mt-4 font-display text-4xl tracking-tight sm:text-6xl">Different ideas.<br />Shared ambition.</h2></div>
-            <p className="max-w-sm text-sm leading-7 text-white/55">Meet the projects we're building. Each one solves a different problem and has a clear purpose.</p>
-          </div>
-          <div className="mt-12 grid gap-3 sm:grid-cols-2">
-            {projects.map((project) => (
-              <article key={project.name} className="group relative min-h-[300px] overflow-hidden border border-white/10 bg-[#141416] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#e34242]/70 sm:p-9">
-                <div className="absolute right-0 top-0 h-28 w-28 translate-x-10 -translate-y-10 rounded-full border border-white/10 transition duration-500 group-hover:scale-150 group-hover:border-[#e34242]/40" />
-                <div className="relative flex items-start justify-between gap-4"><span className="font-display text-2xl text-white/35">{project.number}</span><span className="border border-white/20 px-3 py-1 text-[9px] font-bold tracking-[0.16em] text-white/65">{project.status}</span></div>
-                <p className="relative mt-10 text-[10px] font-bold uppercase tracking-[0.24em] text-[#e66a6a]">{project.category}</p>
-                <h3 className="relative mt-2 font-display text-4xl tracking-tight sm:text-5xl">{project.name}<span className="text-white/30">.</span></h3>
-                {"collaboration" in project ? <p className="relative mt-2 text-xs tracking-wide text-white/55">{project.collaboration}</p> : null}
-                <p className="relative mt-4 max-w-lg text-sm leading-7 text-white/60">{project.description}</p>
-                <p className="relative mt-7 text-[9px] font-bold tracking-[0.22em] text-white/30">{project.tag}</p>
-              </article>
-            ))}
-          </div>
-          <p className="mt-5 text-xs leading-6 text-white/40">Development labels reflect current project status. EMP HQ is an internal, restricted platform and is not open for public access.</p>
         </div>
       </section>
 
