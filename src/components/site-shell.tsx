@@ -42,8 +42,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-bg text-fg">
+      <a href="#main-content" className="sr-only z-[100] bg-white px-4 py-3 text-sm font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
       <Header />
-      <div key={pathname} className="emp-page">{children}</div>
+      <main id="main-content" tabIndex={-1} key={pathname} className="emp-page">{children}</main>
       <footer className="border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-muted sm:grid-cols-[1fr_1fr_auto] sm:items-start">
           <div>
