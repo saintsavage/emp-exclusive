@@ -28,6 +28,7 @@ const applicationSchema = z.object({
   phone: z.string().trim().min(6).max(40),
   email: z.string().trim().email().max(254),
   website: z.string().max(0).optional(),
+  privacyConsent: z.literal(true),
   attachments: z.array(z.object({
     filename: z.string().max(120),
     content: z.string().max(3000000),
