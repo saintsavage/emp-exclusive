@@ -76,6 +76,7 @@ const sendBrandApplication = createServerFn({ method: "POST" })
       `Full name: ${data.fullName}`,
       `Phone: ${data.phone}`,
       `Email: ${data.email}`,
+      "Privacy consent: Yes (Privacy Policy, 1 December 2026)",
       "",
       `Attachments: ${data.attachments.map((item) => item.filename).join(", ") || "None"}`,
       "",
