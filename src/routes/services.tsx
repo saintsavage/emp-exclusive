@@ -35,6 +35,7 @@ const sendProductEnquiry = createServerFn({ method: "POST" })
           `Name: ${data.name}`,
           `Email: ${data.email}`,
           `WhatsApp / phone: ${data.phone}`,
+          "Privacy consent: Yes (Privacy Policy, 1 December 2026)",
           "",
           "Requirements:",
           data.details,
