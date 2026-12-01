@@ -4,7 +4,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 const sendContactEmail = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ name: z.string().trim().min(2).max(100), email: z.string().trim().email().max(254), message: z.string().trim().min(10).max(5000) }))
+  .inputValidator(z.object({ name: z.string().trim().min(2).max(100), email: z.string().trim().email().max(254), message: z.string().trim().min(10).max(5000), privacyConsent: z.literal(true) }))
   .handler(async ({ data }) => {
     const apiKey = process.env.RESEND_API_KEY;
     const fromEmail = process.env.CONTACT_FROM_EMAIL;
@@ -143,7 +143,7 @@ function Home() {
                 setSending(true);
                 setEmailStatus("");
                 try {
-                  await sendContactEmail({ data: { name: contactName, email: contactEmail, message } });
+                  await sendContactEmail({ data: { name: contactName, email: contactEmail, message, privacyConsent: true } });
                   setEmailStatus("Your message has been sent to EMP Exclusive.");
                   setMessage("");
                   setContactName("");
