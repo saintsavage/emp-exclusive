@@ -177,6 +177,7 @@ function BrandBranchPage() {
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
 
   const selected = (answers.deliverables as string[]) || [];
   const steps = useMemo(() => {
@@ -248,6 +249,7 @@ function BrandBranchPage() {
         phone: String(answers.phone || ""),
         email: String(answers.email || ""),
         website: "",
+        privacyConsent: true,
         attachments,
       } });
       setSubmitted(true);
@@ -366,8 +368,9 @@ function BrandBranchPage() {
               ].map(([heading, keys]) => <div key={String(heading)} className="border-t border-white/10 pt-4"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">{heading}</p><dl className="mt-3 space-y-2">{(keys as string[]).map((key) => { const item = answers[key]; const display = Array.isArray(item) ? item.join(", ") : String(item || ""); return display ? <div key={key} className="grid gap-1 sm:grid-cols-[9rem_1fr]"><dt className="text-xs capitalize text-white/40">{key.replace(/([A-Z])/g, " $1")}</dt><dd className="break-words text-sm text-white/80">{display}</dd></div> : null; })}</dl></div>)}</div>
               <p className="mt-5 text-xs text-white/40">Attachments: {attachments.map((file) => file.filename).join(", ") || "None"}</p>
               <label className="mt-6 flex items-start gap-3 border-t border-white/10 pt-5 text-xs leading-6 text-white/55"><input type="checkbox" checked={answers.understandScope === "yes"} onChange={(event) => update("understandScope", event.target.checked ? "yes" : "")} className="mt-1 accent-[#e34242]" />I understand that physical printing or production is confirmed separately after the team reviews the request.</label>
+              <label className="mt-4 flex items-start gap-3 text-xs leading-6 text-white/55"><input type="checkbox" checked={privacyConsent} onChange={(event) => setPrivacyConsent(event.target.checked)} className="mt-1 accent-[#e34242]" />I agree that EMP Exclusive may use my application details and attachments to assess this request and contact me. See the <a href="/legal#privacy" className="underline underline-offset-4 text-white">Privacy Policy</a>.</label>
               {submitError ? <p role="alert" className="mt-4 text-sm leading-6 text-[#ff9c9c]">{submitError}</p> : null}
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6"><button type="button" onClick={() => { setReview(false); setStepIndex(steps.length - 1); }} className="min-h-11 px-3 text-sm text-white/55 hover:text-white">Back to answers</button><button type="button" disabled={sending || answers.understandScope !== "yes"} onClick={() => void submit()} className="min-h-12 bg-white px-7 text-sm font-bold text-black transition hover:bg-[#e34242] hover:text-white disabled:cursor-not-allowed disabled:opacity-30">{sending ? "Submitting..." : "Confirm and submit"} <span className="ml-3">↗</span></button></div>
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-6"><button type="button" onClick={() => { setReview(false); setStepIndex(steps.length - 1); }} className="min-h-11 px-3 text-sm text-white/55 hover:text-white">Back to answers</button><button type="button" disabled={sending || answers.understandScope !== "yes" || !privacyConsent} onClick={() => void submit()} className="min-h-12 bg-white px-7 text-sm font-bold text-black transition hover:bg-[#e34242] hover:text-white disabled:cursor-not-allowed disabled:opacity-30">{sending ? "Submitting..." : "Confirm and submit"} <span className="ml-3">↗</span></button></div>
             </article>
           )}
           <p className="mt-6 text-center text-[10px] leading-5 text-white/35">Your details are used to review this application and contact you. Submissions are subject to review and acceptance.</p>
