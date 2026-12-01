@@ -7,6 +7,7 @@ import { localGuestId } from "@/lib/emp/guest";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { CookieNotice, readPrivacyPreferences } from "@/components/cookie-notice";
 
 const NAV = [
   { href: "/#about", label: "About" },
@@ -28,15 +29,22 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void pingVisit({ data: { guestId: localGuestId() } })
-      .then((stats) => queryClient.setQueryData(["stats"], stats))
-      .catch(() => {});
+    const recordVisit = () => {
+      if (!readPrivacyPreferences()?.analytics) return;
+      void pingVisit({ data: { guestId: localGuestId() } })
+        .then((stats) => queryClient.setQueryData(["stats"], stats))
+        .catch(() => {});
+    };
+    recordVisit();
+    window.addEventListener("emp-privacy-preferences", recordVisit);
+    return () => window.removeEventListener("emp-privacy-preferences", recordVisit);
   }, [queryClient]);
 
   return (
     <div className="min-h-screen bg-bg text-fg">
+      <a href="#main-content" className="sr-only z-[100] bg-white px-4 py-3 text-sm font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
       <Header />
-      <div key={pathname} className="emp-page">{children}</div>
+      <div id="main-content" tabIndex={-1} key={pathname} className="emp-page">{children}</div>
       <footer className="border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm text-muted sm:grid-cols-[1fr_1fr_auto] sm:items-start">
           <div>
@@ -54,10 +62,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </dl>
             <p className="mt-3 text-[11px] text-muted/70">Botswana time (CAT)</p>
           </div>
-          <p className="text-xs sm:text-right">We look forward to hearing from you.</p>
+          <div className="space-y-3 text-xs sm:text-right">
+            <p>We look forward to hearing from you.</p>
+            <div className="flex flex-wrap gap-4 sm:justify-end">
+              <a href="/legal#privacy" className="underline underline-offset-4 hover:text-fg">Privacy &amp; policies</a>
+              <button type="button" onClick={() => window.dispatchEvent(new Event("emp-open-privacy-preferences"))} className="underline underline-offset-4 hover:text-fg">Cookie preferences</button>
+            </div>
+          </div>
         </div>
         <InstallHouse />
       </footer>
+      <CookieNotice />
     </div>
   );
 }

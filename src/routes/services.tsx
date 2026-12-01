@@ -9,6 +9,7 @@ const enquirySchema = z.object({
   email: z.string().trim().email().max(254),
   phone: z.string().trim().min(6).max(40),
   details: z.string().trim().min(10).max(3000),
+  privacyConsent: z.literal(true),
   website: z.string().max(0).optional(),
 });
 
@@ -34,6 +35,7 @@ const sendProductEnquiry = createServerFn({ method: "POST" })
           `Name: ${data.name}`,
           `Email: ${data.email}`,
           `WhatsApp / phone: ${data.phone}`,
+          "Privacy consent: Yes (Privacy Policy, 1 December 2026)",
           "",
           "Requirements:",
           data.details,
@@ -143,6 +145,7 @@ function DigitalProductsPage() {
   const [details, setDetails] = useState("");
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
+  const [privacyConsent, setPrivacyConsent] = useState(false);
 
   const request = (item: string) => {
     setProduct(item);
@@ -155,13 +158,14 @@ function DigitalProductsPage() {
     setSending(true);
     setStatus("");
     try {
-      await sendProductEnquiry({ data: { product, name, email, phone, details } });
+      await sendProductEnquiry({ data: { product, name, email, phone, details, privacyConsent: true } });
       setStatus("Your enquiry has been sent to EMP Exclusive. We'll review your requirements and contact you with pricing and next steps.");
       setName("");
       setEmail("");
       setPhone("");
       setDetails("");
       setProduct("");
+      setPrivacyConsent(false);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Your enquiry could not be sent. Please try WhatsApp.");
     } finally {
@@ -260,7 +264,11 @@ function DigitalProductsPage() {
             <input required minLength={6} maxLength={40} value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="WhatsApp / phone number (include country code)" className="w-full border border-white/15 bg-transparent p-4 text-sm outline-none focus:border-[#e34242]" />
             <textarea required minLength={10} maxLength={3000} rows={5} value={details} onChange={(event) => setDetails(event.target.value)} placeholder="Tell us what you need, quantities, preferred timeline or any specific features..." className="w-full resize-y border border-white/15 bg-transparent p-4 text-sm leading-7 outline-none focus:border-[#e34242]" />
             <input tabIndex={-1} autoComplete="off" aria-hidden="true" value="" onChange={() => {}} name="website" className="hidden" />
-            <button type="submit" disabled={sending || !product || !name.trim() || !email.trim() || !phone.trim() || details.trim().length < 10} className="inline-flex min-h-12 w-full items-center justify-center bg-white px-6 text-sm font-bold text-black hover:bg-[#e34242] hover:text-white disabled:cursor-not-allowed disabled:opacity-40">{sending ? "Sending enquiry..." : "Send product enquiry ↗"}</button>
+            <label className="flex items-start gap-3 text-xs leading-6 text-white/55">
+              <input type="checkbox" required checked={privacyConsent} onChange={(event) => setPrivacyConsent(event.target.checked)} className="mt-1 accent-[#e34242]" />
+              <span>I agree that EMP Exclusive may use these details to review and respond to my enquiry. See the <a href="/legal#privacy" className="underline underline-offset-4 text-white">Privacy Policy</a>.</span>
+            </label>
+            <button type="submit" disabled={sending || !privacyConsent || !product || !name.trim() || !email.trim() || !phone.trim() || details.trim().length < 10} className="inline-flex min-h-12 w-full items-center justify-center bg-white px-6 text-sm font-bold text-black hover:bg-[#e34242] hover:text-white disabled:cursor-not-allowed disabled:opacity-40">{sending ? "Sending enquiry..." : "Send product enquiry ↗"}</button>
             {status ? <p role="status" className="border border-white/10 p-4 text-sm leading-6 text-white/75">{status}</p> : null}
             <p className="text-xs leading-6 text-white/35">No online payment. You'll receive a quotation before confirming any work.</p>
           </form>

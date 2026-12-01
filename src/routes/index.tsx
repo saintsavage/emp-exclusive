@@ -4,7 +4,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 const sendContactEmail = createServerFn({ method: "POST" })
-  .inputValidator(z.object({ name: z.string().trim().min(2).max(100), email: z.string().trim().email().max(254), message: z.string().trim().min(10).max(5000) }))
+  .inputValidator(z.object({ name: z.string().trim().min(2).max(100), email: z.string().trim().email().max(254), message: z.string().trim().min(10).max(5000), privacyConsent: z.literal(true) }))
   .handler(async ({ data }) => {
     const apiKey = process.env.RESEND_API_KEY;
     const fromEmail = process.env.CONTACT_FROM_EMAIL;
@@ -17,7 +17,7 @@ const sendContactEmail = createServerFn({ method: "POST" })
         to: ["empexclusive.planet@gmail.com"],
         reply_to: data.email,
         subject: `Website enquiry from ${data.name}`,
-        text: `Name: ${data.name}\\nEmail: ${data.email}\\n\\n${data.message}`,
+        text: `Name: ${data.name}\\nEmail: ${data.email}\\nPrivacy consent: Yes (Privacy Policy, 1 December 2026)\\n\\n${data.message}`,
       }),
     });
     if (!response.ok) throw new Error("Your message could not be delivered. Please try WhatsApp instead.");
@@ -52,6 +52,7 @@ function Home() {
   const [contactEmail, setContactEmail] = useState("");
   const [sending, setSending] = useState(false);
   const [emailStatus, setEmailStatus] = useState("");
+  const [privacyConsent, setPrivacyConsent] = useState(false);
   const whatsappUrlOne = `https://wa.me/26776702785?text=${encodeURIComponent(message.trim())}`;
   const whatsappUrlTwo = `https://wa.me/26777506421?text=${encodeURIComponent(message.trim())}`;
 
@@ -142,11 +143,12 @@ function Home() {
                 setSending(true);
                 setEmailStatus("");
                 try {
-                  await sendContactEmail({ data: { name: contactName, email: contactEmail, message } });
+                  await sendContactEmail({ data: { name: contactName, email: contactEmail, message, privacyConsent: true } });
                   setEmailStatus("Your message has been sent to EMP Exclusive.");
                   setMessage("");
                   setContactName("");
                   setContactEmail("");
+                  setPrivacyConsent(false);
                 } catch (error) {
                   setEmailStatus(error instanceof Error ? error.message : "Message could not be sent. Please try WhatsApp.");
                 } finally {
@@ -186,9 +188,13 @@ function Home() {
                 maxLength={5000}
                 className="w-full resize-y border border-line bg-transparent p-4 text-sm leading-7 text-fg outline-none transition placeholder:text-muted/60 focus:border-[#d94a4a]"
               />
+              <label className="flex items-start gap-3 text-xs leading-6 text-muted">
+                <input type="checkbox" required checked={privacyConsent} onChange={(event) => setPrivacyConsent(event.target.checked)} className="mt-1 accent-[#e34242]" />
+                <span>I agree that EMP Exclusive may use these details to respond to my enquiry. See the <a href="/legal#privacy" className="underline underline-offset-4 text-fg">Privacy Policy</a>.</span>
+              </label>
               <button
                 type="submit"
-                disabled={sending || !contactName.trim() || !contactEmail.trim() || message.trim().length < 10}
+                disabled={sending || !privacyConsent || !contactName.trim() || !contactEmail.trim() || message.trim().length < 10}
                 className="inline-flex min-h-12 items-center justify-center bg-white px-6 text-sm font-bold text-black transition hover:bg-[#e34242] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {sending ? "Sending..." : "Send email"} <span className="ml-3">↗</span>
