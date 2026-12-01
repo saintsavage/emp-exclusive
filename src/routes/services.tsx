@@ -9,6 +9,7 @@ const enquirySchema = z.object({
   email: z.string().trim().email().max(254),
   phone: z.string().trim().min(6).max(40),
   details: z.string().trim().min(10).max(3000),
+  privacyConsent: z.literal(true),
   website: z.string().max(0).optional(),
 });
 
@@ -156,7 +157,7 @@ function DigitalProductsPage() {
     setSending(true);
     setStatus("");
     try {
-      await sendProductEnquiry({ data: { product, name, email, phone, details } });
+      await sendProductEnquiry({ data: { product, name, email, phone, details, privacyConsent: true } });
       setStatus("Your enquiry has been sent to EMP Exclusive. We'll review your requirements and contact you with pricing and next steps.");
       setName("");
       setEmail("");
