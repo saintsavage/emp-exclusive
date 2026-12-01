@@ -17,7 +17,7 @@ const sendContactEmail = createServerFn({ method: "POST" })
         to: ["empexclusive.planet@gmail.com"],
         reply_to: data.email,
         subject: `Website enquiry from ${data.name}`,
-        text: `Name: ${data.name}\\nEmail: ${data.email}\\n\\n${data.message}`,
+        text: `Name: ${data.name}\\nEmail: ${data.email}\\nPrivacy consent: Yes (Privacy Policy, 1 December 2026)\\n\\n${data.message}`,
       }),
     });
     if (!response.ok) throw new Error("Your message could not be delivered. Please try WhatsApp instead.");
