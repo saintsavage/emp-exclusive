@@ -7,6 +7,7 @@ import { localGuestId } from "@/lib/emp/guest";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { CookieNotice, readPrivacyPreferences } from "@/components/cookie-notice";
 
 const NAV = [
   { href: "/#about", label: "About" },
@@ -28,9 +29,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void pingVisit({ data: { guestId: localGuestId() } })
-      .then((stats) => queryClient.setQueryData(["stats"], stats))
-      .catch(() => {});
+    const recordVisit = () => {
+      if (!readPrivacyPreferences()?.analytics) return;
+      void pingVisit({ data: { guestId: localGuestId() } })
+        .then((stats) => queryClient.setQueryData(["stats"], stats))
+        .catch(() => {});
+    };
+    recordVisit();
+    window.addEventListener("emp-privacy-preferences", recordVisit);
+    return () => window.removeEventListener("emp-privacy-preferences", recordVisit);
   }, [queryClient]);
 
   return (
@@ -54,10 +61,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </dl>
             <p className="mt-3 text-[11px] text-muted/70">Botswana time (CAT)</p>
           </div>
-          <p className="text-xs sm:text-right">We look forward to hearing from you.</p>
+          <div className="space-y-3 text-xs sm:text-right">
+            <p>We look forward to hearing from you.</p>
+            <div className="flex flex-wrap gap-4 sm:justify-end">
+              <Link to="/legal#privacy" className="underline underline-offset-4 hover:text-fg">Privacy &amp; policies</Link>
+              <button type="button" onClick={() => window.dispatchEvent(new Event("emp-open-privacy-preferences"))} className="underline underline-offset-4 hover:text-fg">Cookie preferences</button>
+            </div>
+          </div>
         </div>
         <InstallHouse />
       </footer>
+      <CookieNotice />
     </div>
   );
 }
