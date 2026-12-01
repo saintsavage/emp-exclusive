@@ -40,15 +40,15 @@ export function CookieNotice() {
   if (!visible) return null;
 
   return (
-    <aside aria-label="Cookie preferences" className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-3xl border border-white/15 bg-[#111113] p-5 text-white shadow-2xl sm:inset-x-6 sm:bottom-6 sm:p-6">
+    <aside role="region" aria-labelledby="emp-cookie-title" aria-describedby="emp-cookie-description" className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-3xl border border-white/15 bg-[#111113] p-5 text-white shadow-2xl sm:inset-x-6 sm:bottom-6 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#e66a6a]">Your privacy matters</p>
-          <h2 className="mt-2 font-display text-2xl">Cookie preferences</h2>
-          <p className="mt-2 max-w-2xl text-xs leading-6 text-white/65">EMP uses essential browser storage for site features. Optional analytics help us count visits using a random browser identifier. No advertising cookies are intentionally used.</p>
+          <h2 id="emp-cookie-title" className="mt-2 font-display text-2xl">Cookie preferences</h2>
+          <p id="emp-cookie-description" className="mt-2 max-w-2xl text-xs leading-6 text-white/65">EMP uses essential browser storage for site features. Optional analytics help us count visits using a random browser identifier. No advertising cookies are intentionally used.</p>
           <a href="/legal#cookies" className="mt-2 inline-block text-xs text-white underline underline-offset-4">Read our cookie policy</a>
         </div>
-        <button type="button" aria-label="Close cookie preferences" onClick={() => setVisible(false)} className="text-white/60 hover:text-white">×</button>
+        <button type="button" aria-label="Close cookie preferences" onClick={() => setVisible(false)} className="min-h-11 min-w-11 text-xl text-white/70 hover:text-white" >×</button>
       </div>
       {settingsOpen ? <label className="mt-4 flex items-center gap-3 border-t border-white/10 pt-4 text-xs"><input type="checkbox" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} /> Allow optional first-party analytics</label> : null}
       <div className="mt-5 flex flex-wrap gap-2">
