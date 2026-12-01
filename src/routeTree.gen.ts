@@ -15,6 +15,8 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as TrophiesRouteImport } from './routes/trophies'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as LegalRouteImport } from './routes/legal'
 import { Route as PostPostIdRouteImport } from './routes/post.$postId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -43,6 +45,16 @@ const PhotosRoute = PhotosRouteImport.update({
   path: '/photos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrophiesRoute = TrophiesRouteImport.update({
   id: '/trophies',
   path: '/trophies',
@@ -66,6 +78,8 @@ export interface FileRoutesByFullPath {
   '/members': typeof MembersRoute
   '/photos': typeof PhotosRoute
   '/trophies': typeof TrophiesRoute
+  '/services': typeof ServicesRoute
+  '/legal': typeof LegalRoute
   '/post/$postId': typeof PostPostIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -99,6 +113,8 @@ export interface FileRouteTypes {
     | '/members'
     | '/photos'
     | '/trophies'
+    | '/services'
+    | '/legal'
     | '/post/$postId'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
@@ -130,6 +146,8 @@ export interface RootRouteChildren {
   MembersRoute: typeof MembersRoute
   PhotosRoute: typeof PhotosRoute
   TrophiesRoute: typeof TrophiesRoute
+  ServicesRoute: typeof ServicesRoute
+  LegalRoute: typeof LegalRoute
   PostPostIdRoute: typeof PostPostIdRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -171,6 +189,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PhotosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trophies': {
       id: '/trophies'
       path: '/trophies'
@@ -202,6 +234,8 @@ const rootRouteChildren: RootRouteChildren = {
   MembersRoute: MembersRoute,
   PhotosRoute: PhotosRoute,
   TrophiesRoute: TrophiesRoute,
+  ServicesRoute: ServicesRoute,
+  LegalRoute: LegalRoute,
   PostPostIdRoute: PostPostIdRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
