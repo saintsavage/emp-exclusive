@@ -64,7 +64,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div className="space-y-3 text-xs sm:text-right">
             <p>We look forward to hearing from you.</p>
             <div className="flex flex-wrap gap-4 sm:justify-end">
-              <Link to="/legal#privacy" className="underline underline-offset-4 hover:text-fg">Privacy &amp; policies</Link>
+              <a href="/legal#privacy" className="underline underline-offset-4 hover:text-fg">Privacy &amp; policies</a>
               <button type="button" onClick={() => window.dispatchEvent(new Event("emp-open-privacy-preferences"))} className="underline underline-offset-4 hover:text-fg">Cookie preferences</button>
             </div>
           </div>
