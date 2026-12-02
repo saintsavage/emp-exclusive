@@ -1260,7 +1260,7 @@ html.director-on .director-card {
   width: min(90vw, 58rem);
   padding: 1.5rem 1rem;
   text-align: center;
-  animation: emp-lockup-arrive 1.05s cubic-bezier(.16,1,.3,1) .12s both;
+  animation: emp-lockup-arrive 1.55s cubic-bezier(.16,1,.3,1) .2s both;
 }
 .emp-intro-eyebrow {
   color: rgb(244 244 240 / .45);
@@ -1313,17 +1313,17 @@ html.director-on .director-card {
   margin: 1.4rem auto .95rem;
   background: linear-gradient(90deg, transparent, rgb(244 244 240 / .68), #d94a4a, transparent);
   transform-origin: center;
-  animation: emp-rule-draw .85s cubic-bezier(.16,1,.3,1) .55s both;
+  animation: emp-rule-draw 1.15s cubic-bezier(.16,1,.3,1) .9s both;
 }
 .emp-intro .emp-intro-tagline {
   margin-top: 0;
   color: rgb(244 244 240 / .7);
   font-size: clamp(.62rem, 1.7vw, .82rem);
   letter-spacing: .38em;
-  animation: emp-tagline-in .8s ease-out .68s both;
+  animation: emp-tagline-in 1.15s ease-out 1.15s both;
 }
 .emp-intro-return .emp-intro-lockup {
-  animation-duration: .65s;
+  animation-duration: .9s;
 }
 .emp-intro-return .emp-intro-eyebrow {
   display: none;
