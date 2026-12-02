@@ -34,19 +34,19 @@ export function EmpIntro({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (phase === "assemble") {
-      const t = window.setTimeout(() => setPhase("hold"), 1700);
+      const t = window.setTimeout(() => setPhase("hold"), 1150);
       return () => window.clearTimeout(t);
     }
     if (phase === "hold") {
-      const t = window.setTimeout(() => setPhase("reveal"), 1700);
+      const t = window.setTimeout(() => setPhase("reveal"), 850);
       return () => window.clearTimeout(t);
     }
     if (phase === "reveal") {
-      const t = window.setTimeout(() => setPhase("off"), 850);
+      const t = window.setTimeout(() => setPhase("off"), 700);
       return () => window.clearTimeout(t);
     }
     if (phase === "return") {
-      const t = window.setTimeout(() => setPhase("off"), 1250);
+      const t = window.setTimeout(() => setPhase("off"), 950);
       return () => window.clearTimeout(t);
     }
   }, [phase]);
@@ -59,8 +59,13 @@ export function EmpIntro({ children }: { children: React.ReactNode }) {
       {playing ? (
         <div className={cn("emp-intro", phase === "reveal" && "emp-intro-out", phase === "return" && "emp-intro-return")} role="dialog" aria-label="EMP Exclusive introduction">
           {phase === "assemble" || phase === "hold" ? <AssembleGrid /> : null}
-          <p className="emp-intro-mark">EMP Exclusive</p>
-          <p className="emp-intro-tagline">BUILT DIFFERENT. CONNECTED BY VISION.</p>
+          <div className="emp-intro-lockup" aria-label="EMP Exclusive, Ideas Into Impact">
+            <p className="emp-intro-eyebrow">INDEPENDENT BY NATURE · FRANCISTOWN, BOTSWANA</p>
+            <div className="emp-intro-brand"><span>EMP</span><i aria-hidden="true" /></div>
+            <p className="emp-intro-exclusive">EXCLUSIVE</p>
+            <span className="emp-intro-rule" />
+            <p className="emp-intro-tagline">IDEAS INTO IMPACT.</p>
+          </div>
           <button type="button" className="emp-intro-skip" onClick={() => setPhase("off")}>Skip intro</button>
         </div>
       ) : null}
@@ -71,7 +76,7 @@ export function EmpIntro({ children }: { children: React.ReactNode }) {
 function AssembleGrid() {
   const cells = useMemo(() => Array.from({ length: PIECES }, (_, i) => i), []);
   return (
-    <div className="emp-mosaic">
+    <div className="emp-mosaic" aria-hidden="true">
       <div className="emp-mosaic-grid" style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)`, gridTemplateRows: `repeat(${ROWS}, 1fr)` }}>
         {cells.map((i) => {
           const col = i % COLS;
@@ -79,11 +84,11 @@ function AssembleGrid() {
           const dx = (col - (COLS - 1) / 2) * 36;
           const dy = (row - (ROWS - 1) / 2) * 48;
           const rot = (col - 3.5) * 6 + (row - 1.5) * 4;
-          const delay = (Math.abs(col - 3.5) + Math.abs(row - 1.5)) * 70;
+          const delay = (Math.abs(col - 3.5) + Math.abs(row - 1.5)) * 45;
           return <span key={i} className="emp-shard" style={{ backgroundPosition: `${(col / (COLS - 1)) * 100}% ${(row / (ROWS - 1)) * 100}%`, animationDelay: `${delay}ms`, "--dx": `${dx}px`, "--dy": `${dy}px`, "--rot": `${rot}deg` } as CSSProperties} />;
         })}
       </div>
-      <svg className="emp-signal-paths" viewBox="0 0 1200 650" aria-hidden="true">
+      <svg className="emp-signal-paths" viewBox="0 0 1200 650">
         <path d="M0 325H430L510 245H690L770 325H1200" />
         <path d="M600 245V80M600 405V570M510 245L420 155H280M690 245L780 155H920M510 405L420 495H280M690 405L780 495H920" />
         <path d="M0 325H1200" className="emp-signal-beam" />
@@ -95,9 +100,6 @@ function AssembleGrid() {
         <span className="emp-metal-band emp-metal-soft" />
         <span className="emp-metal-band emp-metal-core" />
         <span className="emp-metal-band emp-metal-edge" />
-        <span className="emp-metal-band emp-metal-soft emp-metal-pass-2" />
-        <span className="emp-metal-band emp-metal-core emp-metal-pass-2" />
-        <span className="emp-metal-band emp-metal-edge emp-metal-pass-2" />
       </span>
     </div>
   );
