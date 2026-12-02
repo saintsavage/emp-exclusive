@@ -34,19 +34,19 @@ export function EmpIntro({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (phase === "assemble") {
-      const t = window.setTimeout(() => setPhase("hold"), 1150);
+      const t = window.setTimeout(() => setPhase("hold"), 1850);
       return () => window.clearTimeout(t);
     }
     if (phase === "hold") {
-      const t = window.setTimeout(() => setPhase("reveal"), 850);
+      const t = window.setTimeout(() => setPhase("reveal"), 1500);
       return () => window.clearTimeout(t);
     }
     if (phase === "reveal") {
-      const t = window.setTimeout(() => setPhase("off"), 700);
+      const t = window.setTimeout(() => setPhase("off"), 1100);
       return () => window.clearTimeout(t);
     }
     if (phase === "return") {
-      const t = window.setTimeout(() => setPhase("off"), 950);
+      const t = window.setTimeout(() => setPhase("off"), 1250);
       return () => window.clearTimeout(t);
     }
   }, [phase]);
