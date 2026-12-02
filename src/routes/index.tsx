@@ -71,7 +71,7 @@ function Home() {
             Make your next<br /><span className="text-white/45">move count.</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
-            We help businesses and creators look sharper, work smarter and get their ideas in front of more people. From branding to websites and custom digital tools, we turn good ideas into things people can use.
+            EMP Exclusive is a Botswana-based digital and creative company. We build websites and digital platforms, create brand identities and promotional designs, and help businesses put their name on merchandise. In short: we help businesses, entrepreneurs and creators turn ideas into things people can use and customers can recognise.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#about" className="inline-flex min-h-12 items-center bg-white px-6 text-sm font-bold text-black transition hover:bg-[#e34242] hover:text-white">Explore our work <span className="ml-4">↗</span></a>
@@ -79,6 +79,34 @@ function Home() {
           </div>
           <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/20 pt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/45">
             <span>Creative culture</span><span>Technology</span><span>Entrepreneurship</span><span>Built to grow</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="what-we-do" className="border-y border-line bg-surface/40 px-4 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-muted">What EMP Exclusive does</p>
+          <div className="mt-4 grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+            <h2 className="max-w-xl font-display text-4xl leading-[1.02] tracking-tight sm:text-5xl">We make your business easier to see, use and remember.</h2>
+            <p className="max-w-xl text-sm leading-7 text-muted sm:text-base">Whether you need a website, a stronger brand or products carrying your identity, EMP helps you plan it, create it and get it in front of people.</p>
+          </div>
+          <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["01", "Websites", "Business websites, online catalogues and website redesigns that help customers find and understand your business."],
+              ["02", "Digital platforms", "Custom web applications, customer forms, business portals and admin tools built around how you work."],
+              ["03", "Branding & design", "Logos, brand identities, business cards, flyers and social media designs that make your business recognisable."],
+              ["04", "Merchandise", "Branded clothing, promotional items, stationery, labels and other products that take your brand beyond the screen."],
+            ].map(([number, title, description]) => (
+              <article key={number} className="bg-bg p-6 sm:p-7">
+                <p className="text-xs font-bold tracking-[0.2em] text-[#d94a4a]">{number}</p>
+                <h3 className="mt-4 font-display text-2xl">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted">{description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm leading-6 text-muted"><span className="font-semibold text-fg">Who we work with:</span> small businesses, start-ups, entrepreneurs, organisations and creators.</p>
+            <Link to="/services" className="inline-flex min-h-11 w-fit items-center bg-fg px-5 text-sm font-bold text-bg transition hover:bg-[#e34242] hover:text-white">See what you can get <span className="ml-3">↗</span></Link>
           </div>
         </div>
       </section>
