@@ -17,7 +17,7 @@ import appCss from "../styles.css?url";
 const APP_NAME = "EMP Exclusive";
 const FALLBACK_ORIGIN = "https://emp-exclusive-e7cp.vercel.app";
 const SHARE_BLURB =
-  "Ideas Into Impact. EMP Exclusive is an independent creative and technology ecosystem building brands, platforms and opportunities from Francistown, Botswana.";
+  "EMP Exclusive is a Botswana-based digital and creative company building business websites, digital platforms, brand identities, promotional designs and branded merchandise for businesses, entrepreneurs and creators.";
 
 function shareOrigin() {
   return FALLBACK_ORIGIN;
