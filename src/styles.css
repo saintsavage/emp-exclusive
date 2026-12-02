@@ -1244,3 +1244,132 @@ html.director-on .director-card {
     opacity: .65;
   }
 }
+
+
+/* Premium EMP Exclusive entrance lockup */
+.emp-intro {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(255 255 255 / .055), transparent 48%),
+    radial-gradient(ellipse at 50% 58%, rgb(196 40 55 / .08), transparent 58%),
+    #080809;
+}
+.emp-intro-lockup {
+  position: relative;
+  z-index: 2;
+  width: min(90vw, 58rem);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  animation: emp-lockup-arrive 1.05s cubic-bezier(.16,1,.3,1) .12s both;
+}
+.emp-intro-eyebrow {
+  color: rgb(244 244 240 / .45);
+  font-size: clamp(.48rem, 1.1vw, .65rem);
+  font-weight: 600;
+  letter-spacing: .34em;
+}
+.emp-intro-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .12em;
+  margin-top: .45rem;
+  font-family: var(--font-sans);
+  font-size: clamp(5rem, 18vw, 12.5rem);
+  font-weight: 600;
+  line-height: .82;
+  letter-spacing: -.085em;
+  color: #f4f4f0;
+  text-shadow: 0 8px 50px rgb(255 255 255 / .08);
+}
+.emp-intro-brand span {
+  background: linear-gradient(180deg, #fff 4%, #d8d8d8 36%, #777 68%, #f3f3f3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.emp-intro-brand i {
+  display: block;
+  width: .055em;
+  height: .7em;
+  margin-left: .08em;
+  background: linear-gradient(180deg, #ff8585, #d72e3d 60%, #65151e);
+  box-shadow: 0 0 24px rgb(227 66 66 / .45);
+  transform: skewY(-14deg);
+}
+.emp-intro-exclusive {
+  margin-top: .48rem;
+  padding-left: .42em;
+  color: #d9d9d9;
+  font-size: clamp(1rem, 4.1vw, 2.55rem);
+  font-weight: 400;
+  letter-spacing: .42em;
+}
+.emp-intro-rule {
+  display: block;
+  width: min(18rem, 48vw);
+  height: 1px;
+  margin: 1.4rem auto .95rem;
+  background: linear-gradient(90deg, transparent, rgb(244 244 240 / .68), #d94a4a, transparent);
+  transform-origin: center;
+  animation: emp-rule-draw .85s cubic-bezier(.16,1,.3,1) .55s both;
+}
+.emp-intro .emp-intro-tagline {
+  margin-top: 0;
+  color: rgb(244 244 240 / .7);
+  font-size: clamp(.62rem, 1.7vw, .82rem);
+  letter-spacing: .38em;
+  animation: emp-tagline-in .8s ease-out .68s both;
+}
+.emp-intro-return .emp-intro-lockup {
+  animation-duration: .65s;
+}
+.emp-intro-return .emp-intro-eyebrow {
+  display: none;
+}
+.emp-intro-return .emp-intro-brand {
+  font-size: clamp(3.6rem, 13vw, 8rem);
+}
+.emp-intro-return .emp-intro-exclusive {
+  font-size: clamp(.8rem, 2.8vw, 1.55rem);
+}
+@keyframes emp-lockup-arrive {
+  from { opacity: 0; transform: translateY(22px) scale(.96); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes emp-rule-draw {
+  from { opacity: 0; transform: scaleX(.15); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+/* Pointer-proximity glow: restrained red/silver light on usable controls. */
+@media (hover: hover) and (pointer: fine) {
+  a, button, [role="button"], summary, input, textarea, select {
+    transition:
+      box-shadow .28s ease,
+      border-color .28s ease,
+      background-color .28s ease,
+      color .28s ease,
+      filter .28s ease,
+      transform .28s ease;
+  }
+  a:hover, button:not(:disabled):hover, [role="button"]:hover, summary:hover {
+    box-shadow:
+      0 0 0 1px rgb(244 244 240 / .2),
+      0 0 18px rgb(227 66 66 / .16),
+      0 0 30px rgb(220 220 230 / .07);
+    filter: brightness(1.08);
+  }
+  input:hover, textarea:hover, select:hover {
+    border-color: rgb(227 66 66 / .62);
+    box-shadow: 0 0 0 1px rgb(227 66 66 / .12), 0 0 18px rgb(227 66 66 / .1);
+  }
+  a:focus-visible, button:focus-visible, [role="button"]:focus-visible,
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    box-shadow: 0 0 0 3px rgb(227 66 66 / .16), 0 0 22px rgb(227 66 66 / .2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emp-intro-lockup, .emp-intro-rule { animation: none !important; }
+}
